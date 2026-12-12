@@ -38,6 +38,11 @@
     }
     .v-frame video, .v-frame img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block; transition:transform 0.6s cubic-bezier(.2,.7,.2,1); }
     .v-frame:hover video, .v-frame:focus-visible video { transform:scale(1.03); }
+    .v-frame.is-vertical { background:#1c1b19; }
+    .v-frame .v-backdrop { position:absolute; inset:-20px; width:calc(100% + 40px); height:calc(100% + 40px); object-fit:cover; filter:blur(22px) brightness(.7) saturate(1.1); transform:none; }
+    .v-frame.is-vertical video { object-fit:contain; }
+    .v-frame.is-vertical:hover video { transform:scale(1.02); }
+    .v-xbadge.is-instagram svg.ring text { font-size:8.4px; letter-spacing:0.14em; }
     .v-frame:focus-visible { outline:1px solid var(--ink); outline-offset:4px; }
     .v-play {
       position:absolute; left:16px; bottom:16px; display:flex; align-items:center; gap:8px;
@@ -71,6 +76,7 @@
     .player-inner { width:100%; max-width:1180px; transform:translateY(12px); transition:transform 0.3s cubic-bezier(.2,.7,.2,1); }
     .player.open .player-inner { transform:none; }
     .player video { width:100%; aspect-ratio:16/9; max-height:calc(100vh - 220px); background:#000; display:block; }
+    .player video.is-vertical { aspect-ratio:9/16; width:auto; height:calc(100vh - 200px); max-width:100%; margin:0 auto; }
     .player-bar { display:flex; align-items:center; justify-content:flex-end; gap:20px; padding-top:18px; color:#EDEAE3; }
     .player-title { font-family:'EB Garamond',serif; font-size:22px; font-weight:400; line-height:1.3; }
     .player-meta { font-size:11px; letter-spacing:0.06em; text-transform:uppercase; color:#A8A59E; margin-top:2px; }
@@ -167,17 +173,9 @@
 <script>
   // Add new videos here. "preview" is a short silent loop for the grid; "src" is the full video with sound.
   // Add new videos here. "preview" is a short silent loop for the grid; "src" is the full video with sound.
-  // "x" is optional: leave it out and the card shows no X badge.
+  // "link" is optional (an X or Instagram post): leave it out and the card shows no badge.
+  // Set "vertical: true" for 9:16 videos such as reels.
   const VIDEOS = [
-    {
-      title: "How Money Moved",
-      duration: "1:25",
-      src: "/media/how-money-moved.mp4",
-      preview: "/media/how-money-moved-preview.mp4",
-      poster: "/media/how-money-moved-poster.jpg",
-      download: "How-Money-Moved.mp4",
-      x: "https://x.com/0xpaf/status/2122722598681522335"
-    },
     {
       title: "Alif — A new way to experience money",
       duration: "0:46",
@@ -185,7 +183,7 @@
       preview: "/media/alif-preview.mp4",
       poster: "/media/alif-poster.jpg",
       download: "Alif-a-new-way-to-experience-money.mp4",
-      x: "https://x.com/AlifApp_/status/2122721591666872712"
+      link: "https://x.com/AlifApp_/status/2122721591666872712"
     },
     {
       title: "Alif — Launch film",
@@ -212,14 +210,58 @@
       download: "Alif-City-Drive.mp4"
     },
     {
+      title: "How Money Moved",
+      duration: "1:25",
+      src: "/media/how-money-moved.mp4",
+      preview: "/media/how-money-moved-preview.mp4",
+      poster: "/media/how-money-moved-poster.jpg",
+      download: "How-Money-Moved.mp4",
+      link: "https://x.com/0xpaf/status/2122722598681522335"
+    },
+    {
       title: "OKX — Stocks 24/7",
       duration: "0:30",
       src: "/media/okx-stocks-24-7.mp4",
       preview: "/media/okx-stocks-24-7-preview.mp4",
       poster: "/media/okx-stocks-24-7-poster.jpg",
       download: "OKX-Stocks-24-7.mp4"
+    },
+    {
+      title: "Alif — Istanbul, 11:40 PM",
+      duration: "0:12",
+      src: "/media/alif-istanbul.mp4",
+      preview: "/media/alif-istanbul-preview.mp4",
+      poster: "/media/alif-istanbul-poster.jpg",
+      download: "Alif-Istanbul.mp4"
+    },
+    {
+      title: "Alif — Work from anywhere",
+      duration: "0:10",
+      src: "/media/alif-work-from-anywhere.mp4",
+      preview: "/media/alif-work-from-anywhere-preview.mp4",
+      poster: "/media/alif-work-from-anywhere-poster.jpg",
+      download: "Alif-Work-From-Anywhere.mp4"
+    },
+    {
+      title: "Alif — Made in Seoul",
+      duration: "0:16",
+      vertical: true,
+      src: "/media/alif-made-in-seoul.mp4",
+      preview: "/media/alif-made-in-seoul-preview.mp4",
+      poster: "/media/alif-made-in-seoul-poster.jpg",
+      download: "Alif-Made-In-Seoul.mp4",
+      link: "https://www.instagram.com/reel/DgabeiHiLhA/"
     }
   ];
+
+  const ICONS = {
+    x: '<path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.746l7.73-8.835L1.254 2.25H8.08l4.253 5.622zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>',
+    instagram: '<path d="M12 2.2c3.2 0 3.58.01 4.85.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.06.41 2.23.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.25 1.8-.41 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.42.16-1.06.36-2.23.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.8-.25-2.23-.41a3.72 3.72 0 0 1-1.38-.9 3.72 3.72 0 0 1-.9-1.38c-.16-.42-.36-1.06-.41-2.23C2.21 15.58 2.2 15.2 2.2 12s.01-3.58.07-4.85c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.06-.36 2.23-.41C8.42 2.21 8.8 2.2 12 2.2Zm0 4.86a4.94 4.94 0 1 0 0 9.88 4.94 4.94 0 0 0 0-9.88Zm0 8.15a3.21 3.21 0 1 1 0-6.42 3.21 3.21 0 0 1 0 6.42Zm5.14-9.5a1.15 1.15 0 1 0 0 2.3 1.15 1.15 0 0 0 0-2.3Z"/>'
+  };
+  function platform(link) {
+    if (!link) return null;
+    return /instagram\.com/.test(link) ? { key: 'instagram', name: 'Instagram' } : { key: 'x', name: 'X' };
+  }
 
   const grid = document.getElementById('grid');
   if (VIDEOS.length === 1) grid.classList.add('single');
@@ -231,16 +273,19 @@
   VIDEOS.forEach((v, i) => {
     const card = document.createElement('article');
     card.className = 'v-card';
+    const pf = platform(v.link);
+    const ringText = pf && pf.key === 'instagram' ? 'View on Instagram · View on Instagram ·' : 'View on X · View on X · View on X ·';
     card.innerHTML =
       '<div class="v-wrap">' +
-        '<button class="v-frame" type="button" aria-label="Play ' + v.title + ' with sound">' +
+        '<button class="v-frame' + (v.vertical ? ' is-vertical' : '') + '" type="button" aria-label="Play ' + v.title + ' with sound">' +
+          (v.vertical ? '<img class="v-backdrop" src="' + v.poster + '" alt="" aria-hidden="true">' : '') +
           '<video muted loop playsinline preload="metadata" poster="' + v.poster + '" src="' + v.preview + '"></video>' +
           '<span class="v-play">' + playIcon + 'Watch with sound</span>' +
         '</button>' +
-        (v.x ? '<a class="v-xbadge" href="' + v.x + '" target="_blank" rel="noopener" aria-label="View this video on X">' +
+        (pf ? '<a class="v-xbadge is-' + pf.key + '" href="' + v.link + '" target="_blank" rel="noopener" aria-label="View this video on ' + pf.name + '">' +
           '<svg class="ring" viewBox="0 0 100 100" aria-hidden="true"><defs><path id="ring' + i + '" d="M50,50 m-37,0 a37,37 0 1,1 74,0 a37,37 0 1,1 -74,0"/></defs>' +
-            '<text><textPath textLength="230" lengthAdjust="spacing" href="#ring' + i + '">View on X · View on X · View on X ·</textPath></text></svg>' +
-          '<svg class="xmark" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.746l7.73-8.835L1.254 2.25H8.08l4.253 5.622zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>' +
+            '<text><textPath textLength="230" lengthAdjust="spacing" href="#ring' + i + '">' + ringText + '</textPath></text></svg>' +
+          '<svg class="xmark" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">' + ICONS[pf.key] + '</svg>' +
         '</a>' : '') +
       '</div>';
     card.querySelector('.v-frame').addEventListener('click', () => openPlayer(i));
@@ -274,7 +319,9 @@
     dl.href = v.src;
     dl.setAttribute('download', v.download);
     const px = document.getElementById('p-x');
-    if (v.x) { px.href = v.x; px.hidden = false } else { px.removeAttribute('href'); px.hidden = true }
+    const ppf = platform(v.link);
+    if (ppf) { px.href = v.link; px.hidden = false; px.innerHTML = '<svg viewBox="0 0 24 24" fill="currentColor">' + ICONS[ppf.key] + '</svg>View on ' + ppf.name + ' ↗' } else { px.removeAttribute('href'); px.hidden = true }
+    pVideo.classList.toggle('is-vertical', !!v.vertical);
     pVideo.poster = v.poster;
     pVideo.src = v.src;
     pVideo.muted = false;

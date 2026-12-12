@@ -150,7 +150,7 @@
 
 <div class="page-header">
   <h1 class="page-title">Through<br><em>my lens</em></h1>
-  <span class="page-meta">06 captures</span>
+  <span class="page-meta">09 captures</span>
 </div>
 
 <div class="grid-section">
@@ -216,6 +216,36 @@
       </div>
     </div>
 
+    <div class="photo-cell" onclick="openLightbox(6)">
+      <div class="photo-frame" id="thumb6">
+        <img src="/image7.jpg" alt="Capture 07" loading="lazy" onerror="showPh(this,7)" />
+      </div>
+      <div class="photo-meta">
+        <span class="photo-num">07</span>
+        <span class="photo-cap">Capture VII</span>
+      </div>
+    </div>
+
+    <div class="photo-cell" onclick="openLightbox(7)">
+      <div class="photo-frame" id="thumb7">
+        <img src="/image8.jpg" alt="Capture 08" loading="lazy" onerror="showPh(this,8)" />
+      </div>
+      <div class="photo-meta">
+        <span class="photo-num">08</span>
+        <span class="photo-cap">Capture VIII</span>
+      </div>
+    </div>
+
+    <div class="photo-cell" onclick="openLightbox(8)">
+      <div class="photo-frame" id="thumb8">
+        <img src="/image9.jpg" alt="Capture 09" loading="lazy" onerror="showPh(this,9)" />
+      </div>
+      <div class="photo-meta">
+        <span class="photo-num">09</span>
+        <span class="photo-cap">Capture IX</span>
+      </div>
+    </div>
+
   </div>
 </div>
 
@@ -242,12 +272,15 @@
 
 <script>
   var images = [
-    { src: '/image1.jpg', cap: 'Capture I — 01 / 06' },
-    { src: '/image2.jpg', cap: 'Capture II — 02 / 06' },
-    { src: '/image3.jpg', cap: 'Capture III — 03 / 06' },
-    { src: '/image4.jpg', cap: 'Capture IV — 04 / 06' },
-    { src: '/image5.jpg', cap: 'Capture V — 05 / 06' },
-    { src: '/image6.jpg', cap: 'Capture VI — 06 / 06' }
+    { src: '/image1.jpg', cap: 'Capture I — 01 / 09' },
+    { src: '/image2.jpg', cap: 'Capture II — 02 / 09' },
+    { src: '/image3.jpg', cap: 'Capture III — 03 / 09' },
+    { src: '/image4.jpg', cap: 'Capture IV — 04 / 09' },
+    { src: '/image5.jpg', cap: 'Capture V — 05 / 09' },
+    { src: '/image6.jpg', cap: 'Capture VI — 06 / 09' },
+    { src: '/image7.jpg', cap: 'Capture VII — 07 / 09' },
+    { src: '/image8.jpg', cap: 'Capture VIII — 08 / 09' },
+    { src: '/image9.jpg', cap: 'Capture IX — 09 / 09' }
   ];
 
   var current = 0;
